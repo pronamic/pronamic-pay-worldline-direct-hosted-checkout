@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-01
+
+### Fixed
+
+- Fixed the "Translation loading for the domain was triggered too early" notice: the Worldline website URL of the integration is no longer translated in the constructor, which could run before the `init` action.
+
+Full set of changes: [`1.6.1...1.6.2`][1.6.2]
+
+[1.6.2]: https://github.com/pronamic/pronamic-pay-worldline-direct-hosted-checkout/compare/v1.6.1...v1.6.2
+
 ## [1.6.1] - 2026-11-02
 
 ### Composer
