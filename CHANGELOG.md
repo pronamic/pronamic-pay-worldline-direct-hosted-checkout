@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Add Alipay, American Express, BLIK, EPS, Maestro, Mastercard, Pay by Bank, Swish, TWINT, and Visa payment methods.
+- Add the `pronamic_pay_worldline_direct_hosted_checkout_locale` filter to control the language of the Worldline hosted checkout page.
+
+### Changed
+
+- The language of the Worldline hosted checkout page now follows the site locale (for example the active Polylang or WPML language) instead of the browser language of the visitor ([#11](https://github.com/pronamic/pronamic-pay-worldline-direct-hosted-checkout/issues/11)).
 
 ### Fixed
 
