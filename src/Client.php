@@ -173,6 +173,16 @@ final class Client {
 			'returnUrl' => $payment->get_return_url(),
 		];
 
+		$payment_product = PaymentProduct::from_payment_method( (string) $payment->get_payment_method() );
+
+		if ( null !== $payment_product ) {
+			$hosted_checkout_specific_input['paymentProductFilters'] = [
+				'restrictTo' => [
+					'products' => [ $payment_product->value ],
+				],
+			];
+		}
+
 		if ( null !== $this->config->variant ) {
 			$hosted_checkout_specific_input['variant'] = $this->config->variant;
 		}
