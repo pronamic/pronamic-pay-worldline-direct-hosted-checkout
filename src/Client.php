@@ -251,6 +251,12 @@ final class Client {
 			],
 		];
 
+		if ( \in_array( $payment_product, [ PaymentProduct::Blik, PaymentProduct::Twint ], true ) ) {
+			$data['redirectPaymentMethodSpecificInput'] = [
+				'requiresApproval' => false,
+			];
+		}
+
 		$response_data = $this->request( 'POST', $endpoint, $data );
 
 		if ( ! \is_array( $response_data ) ) {
