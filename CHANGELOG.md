@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Activate the Bancontact payment method in the gateway so it can be selected for checkout.
+- Restrict hosted checkout to the selected iDEAL or Bancontact payment method.
 
 ## [1.6.2] - 2026-12-01
 
