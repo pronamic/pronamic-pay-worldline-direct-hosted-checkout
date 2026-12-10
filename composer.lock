@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7b2d1932f0a778cacc8e3c461df9effe",
+    "content-hash": "95eb69c2f943ba9fdb6018be9d2bc6b6",
     "packages": [
         {
             "name": "automattic/jetpack-autoloader",
@@ -2526,55 +2526,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-08-04T22:21:45+00:00"
-        },
-        {
-            "name": "pronamic/pronamic-cli",
-            "version": "v1.1.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/pronamic/pronamic-cli.git",
-                "reference": "e20c040c1e2fb73fead882c9c1e982b3c6ed60f4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/pronamic/pronamic-cli/zipball/e20c040c1e2fb73fead882c9c1e982b3c6ed60f4",
-                "reference": "e20c040c1e2fb73fead882c9c1e982b3c6ed60f4",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.4",
-                "symfony/console": "^5.0 || ^6.0 || ^6.1 || ^6.2",
-                "symfony/filesystem": "^5.0 || ^6.0 || ^6.1 || ^6.2",
-                "symfony/process": "^5.0 || ^6.0 || ^6.1 || ^6.2",
-                "wp-cli/wp-cli-bundle": "^2.6"
-            },
-            "require-dev": {
-                "pronamic/wp-coding-standards": "^2.0",
-                "yoast/phpunit-polyfills": "^2.0"
-            },
-            "bin": [
-                "bin/pronamic"
-            ],
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "Pronamic\\CLI\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "authors": [
-                {
-                    "name": "Pronamic",
-                    "email": "info@pronamic.eu"
-                }
-            ],
-            "description": "Pronamic CLI is the command-line interface for Pronamic.",
-            "support": {
-                "issues": "https://github.com/pronamic/pronamic-cli/issues",
-                "source": "https://github.com/pronamic/pronamic-cli/tree/v1.1.1"
-            },
-            "time": "2024-08-01T14:04:36+00:00"
+            "time": "2026-08-04T22:21:45+00:00",
+            "published-time": "2026-08-04T22:21:59+00:00"
         },
         {
             "name": "pronamic/wp-coding-standards",
@@ -6961,5 +6914,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

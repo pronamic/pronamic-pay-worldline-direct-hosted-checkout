@@ -10,7 +10,7 @@
 	],
 	"mappings": {
 		"wp-content/plugins/pronamic-pay-worldline-direct-hosted-checkout-dev": "./",
-		"wp-content/plugins/pronamic-pay-worldline-direct-hosted-checkout": "./build/project/"
+		"wp-content/plugins/pronamic-pay-worldline-direct-hosted-checkout": "./build/pronamic-pay-worldline-direct-hosted-checkout/"
 	},
 	"config": {
 		"PRONAMIC_PAY_DEBUG": true
