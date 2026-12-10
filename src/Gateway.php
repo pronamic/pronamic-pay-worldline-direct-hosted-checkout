@@ -53,7 +53,7 @@ final class Gateway extends PronamicGateway {
 
 		// Bancontact.
 		$payment_method_bancontact = new PaymentMethod( PaymentMethods::BANCONTACT );
-		$ideal_payment_method->set_status( 'active' );
+		$payment_method_bancontact->set_status( 'active' );
 
 		$this->register_payment_method( $payment_method_bancontact );
 	}
