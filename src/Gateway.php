@@ -45,17 +45,27 @@ final class Gateway extends PronamicGateway {
 			'webhook_no_config',
 		];
 
-		// iDEAL.
-		$ideal_payment_method = new PaymentMethod( PaymentMethods::IDEAL );
-		$ideal_payment_method->set_status( 'active' );
+		$payment_methods = [
+			PaymentMethods::ALIPAY,
+			PaymentMethods::AMERICAN_EXPRESS,
+			PaymentMethods::BANCONTACT,
+			PaymentMethods::BLIK,
+			PaymentMethods::EPS,
+			PaymentMethods::IDEAL,
+			PaymentMethods::MAESTRO,
+			PaymentMethods::MASTERCARD,
+			PaymentMethods::PAY_BY_BANK,
+			PaymentMethods::SWISH,
+			PaymentMethods::TWINT,
+			PaymentMethods::VISA,
+		];
 
-		$this->register_payment_method( $ideal_payment_method );
+		foreach ( $payment_methods as $payment_method_id ) {
+			$payment_method = new PaymentMethod( $payment_method_id );
+			$payment_method->set_status( 'active' );
 
-		// Bancontact.
-		$payment_method_bancontact = new PaymentMethod( PaymentMethods::BANCONTACT );
-		$payment_method_bancontact->set_status( 'active' );
-
-		$this->register_payment_method( $payment_method_bancontact );
+			$this->register_payment_method( $payment_method );
+		}
 	}
 
 	/**
