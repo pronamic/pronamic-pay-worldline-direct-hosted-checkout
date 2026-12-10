@@ -173,12 +173,12 @@ final class Client {
 			'returnUrl' => $payment->get_return_url(),
 		];
 
-		$payment_method = $payment->get_payment_method();
+		$payment_product = PaymentProduct::from_payment_method( (string) $payment->get_payment_method() );
 
-		if ( null !== $payment_method && '' !== $payment_method ) {
+		if ( null !== $payment_product ) {
 			$hosted_checkout_specific_input['paymentProductFilters'] = [
 				'restrictTo' => [
-					'products' => PaymentMethods::transform( $payment_method ),
+					'products' => [ $payment_product->value ],
 				],
 			];
 		}
