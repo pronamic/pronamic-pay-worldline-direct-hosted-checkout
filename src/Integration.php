@@ -32,7 +32,7 @@ final class Integration extends AbstractGatewayIntegration {
 	private readonly string $api_host;
 
 	/**
-	 * Construct iDEAL 2.0 integration.
+	 * Construct Worldline Direct Hosted Checkout integration.
 	 *
 	 * @param array<string, mixed> $args Arguments.
 	 * @return void
@@ -51,6 +51,9 @@ final class Integration extends AbstractGatewayIntegration {
 				'provider'      => null,
 				'supports'      => [
 					'payment_status_request',
+					'webhook',
+					'webhook_log',
+					'webhook_no_config',
 				],
 			]
 		);
@@ -112,7 +115,7 @@ final class Integration extends AbstractGatewayIntegration {
 			'section'  => 'general',
 			'title'    => \__( 'API Secret', 'pronamic-pay-worldline-direct-hosted-checkout' ),
 			'meta_key' => '_pronamic_gateway_worldline_direct_api_secret',
-			'type'     => 'text',
+			'type'     => 'password',
 			'classes'  => [ 'code' ],
 		];
 

@@ -118,9 +118,9 @@ Handles all API communication:
 
 #### WebhookController Class
 Processes webhook notifications:
-- Receives payment status updates from Worldline
-- Updates order status in WordPress
-- Validates webhook signatures
+- Receives webhook calls from Worldline for a specific payment
+- Requests the current status from the Worldline API and updates the payment
+- Does not validate webhook signatures: the webhook body is not trusted, only the API status is
 
 #### Integration Class
 Adapts the payment gateway to Pronamic Pay:
@@ -132,9 +132,9 @@ Adapts the payment gateway to Pronamic Pay:
 
 All code follows **WordPress Coding Standards** with **Pronamic-specific extensions**:
 
-- **Files**: Use `snake_case.php` naming
+- **Files**: Use `PascalCase.php` naming in `src/`, matching the class name (PSR-4)
 - **Classes**: Use `PascalCase` naming
-- **Methods/Functions**: Use `camelCase` naming
+- **Methods/Functions**: Use `snake_case` naming
 - **Constants**: Use `SCREAMING_SNAKE_CASE` naming
 - **Properties/Variables**: Use `snake_case` naming with appropriate visibility
 - **Comments**: Use PHPDoc-style documentation for all public methods and classes
@@ -189,10 +189,9 @@ The plugin requires:
 
 The plugin implements webhook handling for payment status notifications:
 
-- **Endpoint**: `/wp-json/pronamic-pay/v1/webhooks/worldline`
-- **Signature Validation**: HMAC-SHA256
-- **Supported Events**: Payment status changes (AUTHORIZED, CAPTURED, REFUNDED, etc.)
-- **Processing**: Asynchronous update of payment status in WordPress
+- **Endpoint**: `/wp-json/pronamic-pay/worldline-direct-hosted-checkout/v1/webhook/{payment_id}`, sent per payment in `feedbacks.webhooksUrls` of the create hosted checkout request
+- **Signature Validation**: None; the webhook only triggers a status request to the Worldline API, so the webhook body is never trusted
+- **Processing**: Adds a payment note, logs the webhook and updates the payment via `Plugin::update_payment()`
 
 ## Migration from Ogone/Ingenico
 
@@ -212,6 +211,15 @@ For merchants migrating from legacy solutions:
 - **Hosted Checkout Migration**: https://docs.direct.worldline-solutions.com/en/migrate/migrate-to-direct/migrate-hosted-checkout
 - **Packagist Package**: https://packagist.org/packages/pronamic/pronamic-pay-worldline-direct-hosted-checkout
 
+## Development Workflow
+
+```bash
+composer install  # Install dependencies
+composer phpcs    # Check coding standards (PHP_CodeSniffer)
+composer phpstan  # Static analysis (PHPStan)
+composer build    # Build the plugin and distribution archive in build/
+```
+
 ## Development Notes for AI Agents
 
 When working with this codebase:
@@ -222,6 +230,10 @@ When working with this codebase:
 4. **WordPress Integration**: Remember this is a WordPress plugin; use WordPress hooks and filters appropriately
 5. **Status Mapping**: Always map Worldline statuses correctly to Pronamic Pay statuses
 6. **Error Handling**: Include proper error messages and logging for debugging issues
-7. **Security**: Protect API credentials, validate webhooks, and sanitize/escape user input per WordPress standards
+7. **Security**: Protect API credentials, never trust webhook bodies (always request the status from the Worldline API), and sanitize/escape user input per WordPress standards
 8. **Testing**: Consider test environment credentials; implement test payment flows
 9. **Compatibility**: Maintain compatibility with WordPress versions and Pronamic Pay framework updates
+10. **Conventions**: Follow the existing coding style, naming conventions and architectural patterns in `src/`
+11. **Validation**: Run `composer phpcs` and `composer phpstan` after changes
+12. **Dependencies**: Do not add new dependencies to `composer.json` without explicit instruction
+13. **Commits**: Follow the style of recent commit messages

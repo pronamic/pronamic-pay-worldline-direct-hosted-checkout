@@ -6,6 +6,11 @@
 /.gitignore        export-ignore
 /.wp-env.json      export-ignore
 /documentation/    export-ignore
+/docs/             export-ignore
+/AGENTS.md         export-ignore
+/package.json      export-ignore
+/package-lock.json export-ignore
+/rector.php        export-ignore
 /phpcs.xml.dist    export-ignore
 /phpstan.neon.dist export-ignore
 /tests/            export-ignore

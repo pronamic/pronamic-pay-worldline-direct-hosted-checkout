@@ -45,7 +45,7 @@ final class GetHostedCheckoutResponse {
 		}
 
 		if ( \array_key_exists( 'status', $data ) ) {
-			$response->status = HostedCheckoutStatus::from( $data['status'] );
+			$response->status = HostedCheckoutStatus::tryFrom( $data['status'] );
 		}
 
 		return $response;

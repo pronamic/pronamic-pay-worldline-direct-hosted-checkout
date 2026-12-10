@@ -55,7 +55,7 @@ final class PaymentResponse {
 				);
 			}
 
-			$response->status = PaymentStatus::from( $data['status'] );
+			$response->status = PaymentStatus::tryFrom( $data['status'] );
 		}
 
 		return $response;

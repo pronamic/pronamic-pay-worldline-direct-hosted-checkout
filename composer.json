@@ -61,18 +61,13 @@
 			"composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=./build/stage-1/",
 			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/pronamic-pay-worldline-direct-hosted-checkout/",
 			"vendor/bin/wp i18n make-pot ./build/pronamic-pay-worldline-direct-hosted-checkout/ --slug=pronamic-pay-worldline-direct-hosted-checkout",
+			"vendor/bin/wp i18n make-mo ./build/pronamic-pay-worldline-direct-hosted-checkout/languages/",
 			"vendor/bin/wp dist-archive ./build/pronamic-pay-worldline-direct-hosted-checkout/ --plugin-dirname=pronamic-pay-worldline-direct-hosted-checkout --force"
 		],
 		"make-pot": [
 			"@build",
-			"rsync --recursive --delete --verbose ./build/pronamic-pay-worldline-direct-hosted-checkout/languages/ ./languages/"
-		],
-		"release": [
-			"@build",
-			"@release-github",
-			"@release-pronamic"
-		],
-		"release-github": "VERSION=$(sed -n 's/^ \\* Version: *//p' pronamic-pay-worldline-direct-hosted-checkout.php) && (gh release view \"v$VERSION\" > /dev/null 2>&1 || awk -v v=\"$VERSION\" 'index($0, \"## [\" v \"]\") == 1 { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md | gh release create \"v$VERSION\" --title \"$VERSION\" --notes-file - \"build/pronamic-pay-worldline-direct-hosted-checkout.$VERSION.zip\")",
-		"release-pronamic": "VERSION=$(sed -n 's/^ \\* Version: *//p' pronamic-pay-worldline-direct-hosted-checkout.php) && gcloud storage cp \"build/pronamic-pay-worldline-direct-hosted-checkout.$VERSION.zip\" \"gs://wp.pronamic.download/plugins/pronamic-pay-worldline-direct-hosted-checkout/pronamic-pay-worldline-direct-hosted-checkout.$VERSION.zip\" && gcloud storage cp \"gs://wp.pronamic.download/plugins/pronamic-pay-worldline-direct-hosted-checkout/pronamic-pay-worldline-direct-hosted-checkout.$VERSION.zip\" \"gs://wp.pronamic.download/plugins/pronamic-pay-worldline-direct-hosted-checkout/pronamic-pay-worldline-direct-hosted-checkout.zip\" && curl --fail --netrc --data \"version=$VERSION\" --request PATCH https://wp.pronamic.directory/wp-json/pronamic-wp-extensions/v1/plugins/pronamic-pay-worldline-direct-hosted-checkout"
+			"rsync --recursive --delete --verbose ./build/pronamic-pay-worldline-direct-hosted-checkout/languages/ ./languages/",
+			"vendor/bin/wp i18n update-po ./languages/pronamic-pay-worldline-direct-hosted-checkout.pot"
+		]
 	}
 }

@@ -24,7 +24,7 @@ final class Gateway extends PronamicGateway {
 	use ModeTrait;
 
 	/**
-	 * Constructs and initializes an Wordline Open Banking gateway
+	 * Construct Worldline Direct Hosted Checkout gateway.
 	 *
 	 * @param Config $config Config.
 	 */
@@ -126,8 +126,7 @@ final class Gateway extends PronamicGateway {
 
 				break;
 			case HostedCheckoutStatus::PaymentCreated:
-				$payment->set_status( PronamicStatus::OPEN );
-
+				// A reversed payment (chargeback) and unknown statuses leave the payment status untouched.
 				switch ( $response->created_payment_output?->payment?->status ) {
 					case PaymentStatus::Cancelled:
 						$payment->set_status( PronamicStatus::CANCELLED );
@@ -150,6 +149,8 @@ final class Gateway extends PronamicGateway {
 					case PaymentStatus::CaptureRequested:
 					case PaymentStatus::Created:
 					case PaymentStatus::PendingCapture:
+					case PaymentStatus::PendingCompletion:
+					case PaymentStatus::PendingPayment:
 					case PaymentStatus::Redirected:
 					case PaymentStatus::RefundRequested:
 						$payment->set_status( PronamicStatus::OPEN );
@@ -160,7 +161,11 @@ final class Gateway extends PronamicGateway {
 				break;
 		}
 
-		$payment->set_transaction_id( $response->created_payment_output?->payment?->id );
+		$transaction_id = $response->created_payment_output?->payment?->id;
+
+		if ( null !== $transaction_id ) {
+			$payment->set_transaction_id( $transaction_id );
+		}
 
 		$payment->save();
 	}
