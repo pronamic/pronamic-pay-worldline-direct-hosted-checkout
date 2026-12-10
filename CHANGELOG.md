@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add Alipay, American Express, BLIK, EPS, Maestro, Mastercard, Pay by Bank, Swish, TWINT, and Visa payment methods.
+
 ### Fixed
 
 - Activate the Bancontact payment method in the gateway so it can be selected for checkout.

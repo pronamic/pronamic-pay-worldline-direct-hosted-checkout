@@ -10,6 +10,7 @@
 
 namespace Pronamic\WordPress\Pay\Gateways\WorldlineDirectHostedCheckout;
 
+use Pronamic\WordPress\Pay\Core\PaymentMethods as CorePaymentMethods;
 use Pronamic\WordPress\Pay\Payments\Payment;
 
 /**
@@ -250,6 +251,12 @@ final class Client {
 				],
 			],
 		];
+
+		if ( \in_array( $payment_method, [ CorePaymentMethods::BLIK, CorePaymentMethods::TWINT ], true ) ) {
+			$data['redirectPaymentMethodSpecificInput'] = [
+				'requiresApproval' => false,
+			];
+		}
 
 		$response_data = $this->request( 'POST', $endpoint, $data );
 
