@@ -187,14 +187,21 @@ final class Client {
 			$hosted_checkout_specific_input['variant'] = $this->config->variant;
 		}
 
-		$customer = $payment->customer;
+		/**
+		 * Filters the locale of the Worldline hosted checkout page.
+		 *
+		 * Defaults to the site locale, which multilingual plugins such as Polylang and WPML
+		 * set to the active language, so the payment page matches the language of the site.
+		 *
+		 * @link https://github.com/pronamic/pronamic-pay-worldline-direct-hosted-checkout/issues/11
+		 * @param string  $locale  Locale, empty string to let Worldline decide.
+		 * @param Payment $payment Payment.
+		 * @return string Filtered locale.
+		 */
+		$locale = (string) \apply_filters( 'pronamic_pay_worldline_direct_hosted_checkout_locale', \get_locale(), $payment );
 
-		if ( null !== $customer ) {
-			$locale = $customer->get_locale();
-
-			if ( null !== $locale && '' !== $locale ) {
-				$hosted_checkout_specific_input['locale'] = $locale;
-			}
+		if ( '' !== $locale ) {
+			$hosted_checkout_specific_input['locale'] = $locale;
 		}
 
 		$merchant_reference = $this->config->merchant_reference ?? '{payment_id}';
