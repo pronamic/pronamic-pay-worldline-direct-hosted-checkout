@@ -24,8 +24,7 @@
 			"php": "8.2"
 		},
 		"platform-check": false,
-		"sort-packages": true,
-		"wp-slug": "pronamic-pay-worldline-direct-hosted-checkout"
+		"sort-packages": true
 	},
 	"autoload": {
 		"psr-4": {
@@ -43,7 +42,6 @@
 		"automattic/wordbless": "^0.6.0",
 		"bamarni/composer-bin-plugin": "^1.8",
 		"phpstan/extension-installer": "^1.4",
-		"pronamic/pronamic-cli": "^1.1",
 		"pronamic/wp-coding-standards": "^2.4",
 		"rector/rector": "^2.3",
 		"roots/wordpress-no-content": "^6.8",
@@ -51,21 +49,30 @@
 		"wp-cli/dist-archive-command": "*",
 		"wp-cli/wp-cli-bundle": "*"
 	},
+	"extra": {
+		"wp-slug": "pronamic-pay-worldline-direct-hosted-checkout"
+	},
 	"scripts": {
 		"phpcs": "vendor/bin/phpcs -s -v",
-		"build": "vendor/bin/pronamic wp-build",
 		"phpstan": "vendor/bin/phpstan analyse --memory-limit=-1",
-		"translate": [
-			"@build",
-			"rsync --recursive --delete --verbose ./build/project/languages/ ./languages/"
+		"build": [
+			"rm -rf ./build/stage-1",
+			"rsync --recursive --verbose --exclude-from=.distignore --exclude=/vendor/ ./ ./build/stage-1/",
+			"composer install --no-dev --prefer-dist --optimize-autoloader --working-dir=./build/stage-1/",
+			"rsync --recursive --delete --delete-excluded --verbose --exclude-from=.distignore ./build/stage-1/ ./build/pronamic-pay-worldline-direct-hosted-checkout/",
+			"vendor/bin/wp i18n make-pot ./build/pronamic-pay-worldline-direct-hosted-checkout/ --slug=pronamic-pay-worldline-direct-hosted-checkout",
+			"vendor/bin/wp dist-archive ./build/pronamic-pay-worldline-direct-hosted-checkout/ --plugin-dirname=pronamic-pay-worldline-direct-hosted-checkout --force"
 		],
-		"version": [
-			"@build"
+		"make-pot": [
+			"@build",
+			"rsync --recursive --delete --verbose ./build/pronamic-pay-worldline-direct-hosted-checkout/languages/ ./languages/"
 		],
 		"release": [
 			"@build",
-			"vendor/bin/pronamic release-to-github",
-			"vendor/bin/pronamic release-to-pronamic"
-		]
+			"@release-github",
+			"@release-pronamic"
+		],
+		"release-github": "VERSION=$(sed -n 's/^ \\* Version: *//p' pronamic-pay-worldline-direct-hosted-checkout.php) && (gh release view \"v$VERSION\" > /dev/null 2>&1 || awk -v v=\"$VERSION\" 'index($0, \"## [\" v \"]\") == 1 { f = 1; next } /^## / { f = 0 } f' CHANGELOG.md | gh release create \"v$VERSION\" --title \"$VERSION\" --notes-file - \"build/pronamic-pay-worldline-direct-hosted-checkout.$VERSION.zip\")",
+		"release-pronamic": "VERSION=$(sed -n 's/^ \\* Version: *//p' pronamic-pay-worldline-direct-hosted-checkout.php) && gcloud storage cp \"build/pronamic-pay-worldline-direct-hosted-checkout.$VERSION.zip\" \"gs://wp.pronamic.download/plugins/pronamic-pay-worldline-direct-hosted-checkout/pronamic-pay-worldline-direct-hosted-checkout.$VERSION.zip\" && gcloud storage cp \"gs://wp.pronamic.download/plugins/pronamic-pay-worldline-direct-hosted-checkout/pronamic-pay-worldline-direct-hosted-checkout.$VERSION.zip\" \"gs://wp.pronamic.download/plugins/pronamic-pay-worldline-direct-hosted-checkout/pronamic-pay-worldline-direct-hosted-checkout.zip\" && curl --fail --netrc --data \"version=$VERSION\" --request PATCH https://wp.pronamic.directory/wp-json/pronamic-wp-extensions/v1/plugins/pronamic-pay-worldline-direct-hosted-checkout"
 	}
 }

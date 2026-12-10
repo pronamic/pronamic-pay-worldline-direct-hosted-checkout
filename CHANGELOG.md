@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Activate the Bancontact payment method in the gateway so it can be selected for checkout.
 - Restrict hosted checkout to the selected payment method.
 
+### Composer
+
+- Removed `pronamic/pronamic-cli`: the build and release now run as plain Composer scripts (`composer build`, `composer make-pot`, `composer release`), with `.distignore` replacing `.pronamic-build-ignore`.
+
 ## [1.6.2] - 2026-12-01
 
 ### Fixed
