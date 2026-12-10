@@ -26,6 +26,10 @@ enum PaymentStatus: string {
 
 	case Redirected = 'REDIRECTED';
 
+	case PendingPayment = 'PENDING_PAYMENT';
+
+	case PendingCompletion = 'PENDING_COMPLETION';
+
 	case PendingCapture = 'PENDING_CAPTURE';
 
 	case AuthorizationRequested = 'AUTHORIZATION_REQUESTED';
@@ -33,6 +37,8 @@ enum PaymentStatus: string {
 	case CaptureRequested = 'CAPTURE_REQUESTED';
 
 	case Captured = 'CAPTURED';
+
+	case Reversed = 'REVERSED';
 
 	case RefundRequested = 'REFUND_REQUESTED';
 

@@ -3,14 +3,14 @@
  * Pronamic Pay - Worldline - Direct - Hosted Checkout
  *
  * @author    Pronamic
- * @copyright 2025 Pronamic
+ * @copyright 2005-2026 Pronamic
  * @license   GPL-2.0-or-later
  * @package   Pronamic\WordPress\Pay\Gateways\WorldlineDirectHostedCheckout
  *
  * @wordpress-plugin
  * Plugin Name:       Pronamic Pay - Worldline - Direct - Hosted Checkout
  * Plugin URI:        https://wp.pronamic.directory/plugins/pronamic-pay-worldline-direct-hosted-checkout/
- * Description:       This plugin contains the Pronamic Pay integration for the Worldline Open Banking Platform and iDEAL 2.0.
+ * Description:       This plugin contains the Pronamic Pay integration for the Worldline Direct Hosted Checkout.
  * Version:           1.6.2
  * Requires at least: 6.2
  * Requires PHP:      8.2

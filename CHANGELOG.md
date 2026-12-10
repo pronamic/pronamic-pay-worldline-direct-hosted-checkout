@@ -15,15 +15,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The language of the Worldline hosted checkout page now follows the site locale (for example the active Polylang or WPML language) instead of the browser language of the visitor ([#11](https://github.com/pronamic/pronamic-pay-worldline-direct-hosted-checkout/issues/11)).
+- Worldline API errors are now shown as readable messages (error ID, property and message) instead of the raw JSON response.
+- The API Secret setting is now a password field.
+- The plugin package no longer contains the Worldline OpenAPI specification (`docs/`) and other development files.
 
 ### Fixed
 
 - Activate the Bancontact payment method in the gateway so it can be selected for checkout.
 - Restrict hosted checkout to the selected payment method.
+- Fixed status updates failing on the Worldline payment statuses `PENDING_PAYMENT`, `PENDING_COMPLETION` and `REVERSED`; unknown statuses no longer cause an error.
+- A reversed payment (chargeback) no longer resets the payment status to open.
+- The webhook log and webhook status are now shown in the gateway configuration.
+- The transaction ID is no longer cleared when the hosted checkout has no payment yet.
+- Fixed the plugin description, which referred to the Worldline Open Banking Platform and iDEAL 2.0.
 
 ### Composer
 
-- Removed `pronamic/pronamic-cli`: the build and release now run as plain Composer scripts (`composer build`, `composer make-pot`, `composer release`), with `.distignore` replacing `.pronamic-build-ignore`.
+- Removed `pronamic/pronamic-cli`: the build now runs as plain Composer scripts (`composer build`, `composer make-pot`), with `.distignore` replacing `.pronamic-build-ignore`.
 
 ## [1.6.2] - 2026-12-01
 

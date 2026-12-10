@@ -101,16 +101,70 @@ final class Client {
 			throw new \Exception( \sprintf( 'Error: %s', \esc_html( $response->get_error_message() ) ) );
 		}
 
-		$response_code = \wp_remote_retrieve_response_code( $response );
+		$response_code = (int) \wp_remote_retrieve_response_code( $response );
 		$response_body = \wp_remote_retrieve_body( $response );
-
-		if ( '200' !== (string) $response_code ) {
-			throw new \Exception( \sprintf( 'Error: %s', \esc_html( $response_body ) ) );
-		}
 
 		$response_data = \json_decode( $response_body, true );
 
+		if ( $response_code < 200 || $response_code >= 300 ) {
+			throw new \Exception(
+				\esc_html(
+					\sprintf(
+						'Worldline error (HTTP %d): %s',
+						$response_code,
+						$this->get_error_message( $response_data ) ?? $response_body
+					)
+				)
+			);
+		}
+
 		return $response_data;
+	}
+
+	/**
+	 * Get error message from a Worldline error response.
+	 *
+	 * @link https://docs.direct.worldline-solutions.com/en/api-reference#section/Responses
+	 * @param mixed $data Response data.
+	 * @return string|null
+	 */
+	private function get_error_message( $data ): ?string {
+		if ( ! \is_array( $data ) || ! \array_key_exists( 'errors', $data ) || ! \is_array( $data['errors'] ) ) {
+			return null;
+		}
+
+		$messages = [];
+
+		foreach ( $data['errors'] as $error ) {
+			if ( ! \is_array( $error ) ) {
+				continue;
+			}
+
+			$parts = \array_filter(
+				[
+					$error['id'] ?? null,
+					$error['propertyName'] ?? null,
+					$error['message'] ?? null,
+				],
+				static fn( $value ) => \is_string( $value ) && '' !== $value
+			);
+
+			if ( ! empty( $parts ) ) {
+				$messages[] = \implode( ' – ', $parts );
+			}
+		}
+
+		if ( empty( $messages ) ) {
+			return null;
+		}
+
+		$message = \implode( '; ', $messages );
+
+		if ( isset( $data['errorId'] ) && \is_string( $data['errorId'] ) ) {
+			$message .= \sprintf( ' (error ID: %s)', $data['errorId'] );
+		}
+
+		return $message;
 	}
 
 	/**
@@ -144,14 +198,7 @@ final class Client {
 			]
 		);
 
-		$url = \rest_url( $path );
-
-		// @phpstan-ignore-next-line
-		if ( false === $url ) {
-			return '';
-		}
-
-		return $url;
+		return \rest_url( $path );
 	}
 
 	/**

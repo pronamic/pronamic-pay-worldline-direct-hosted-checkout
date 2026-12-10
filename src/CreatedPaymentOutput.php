@@ -45,7 +45,7 @@ final class CreatedPaymentOutput {
 		}
 
 		if ( \array_key_exists( 'paymentStatusCategory', $data ) ) {
-			$output->payment_status_category = PaymentStatusCategory::from( $data['paymentStatusCategory'] );
+			$output->payment_status_category = PaymentStatusCategory::tryFrom( $data['paymentStatusCategory'] );
 		}
 
 		return $output;

@@ -17,6 +17,11 @@
 
 # Documentation
 /documentation/
+/docs/
+
+# Node.js package files
+/package.json
+/package-lock.json
 
 # WordPress
 /wordpress/
@@ -24,9 +29,6 @@
 
 # WordPress.org assets
 /.wordpress-org/
-
-# Composer (https://getcomposer.org/)
-/vendor/
 
 # Composer bin plugin (https://github.com/bamarni/composer-bin-plugin)
 /vendor-bin/
@@ -90,7 +92,6 @@
 
 # AI
 /AGENTS.md
-/GEMINI.md
 
 # Rector
 /rector.php
