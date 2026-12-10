@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-10
+
 ### Added
 
 - Add Alipay, American Express, BLIK, EPS, Maestro, Mastercard, Pay by Bank, Swish, TWINT, and Visa payment methods.
@@ -32,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Composer
 
 - Removed `pronamic/pronamic-cli`: the build now runs as plain Composer scripts (`composer build`, `composer make-pot`), with `.distignore` replacing `.pronamic-build-ignore`.
+
+Full set of changes: [`1.6.2...1.7.0`][1.7.0]
+
+[1.7.0]: https://github.com/pronamic/pronamic-pay-worldline-direct-hosted-checkout/compare/v1.6.2...v1.7.0
 
 ## [1.6.2] - 2026-12-01
 
