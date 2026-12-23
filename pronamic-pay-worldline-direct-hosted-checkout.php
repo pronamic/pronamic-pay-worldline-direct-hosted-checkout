@@ -13,7 +13,7 @@
  * Description:       This plugin contains the Pronamic Pay integration for the Worldline Direct Hosted Checkout.
  * Version:           1.7.0
  * Requires at least: 6.2
- * Requires PHP:      8.2
+ * Requires PHP:      8.3
  * Author:            Pronamic
  * Author URI:        https://www.pronamic.eu/
  * Text Domain:       pronamic-pay-worldline-direct-hosted-checkout
