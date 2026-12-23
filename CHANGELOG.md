@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Raised the minimum required PHP version to 8.3, which is required by `wp-pay/core` since version 4.36.
+- Updated the Triodos Bank logos to the new visual identity.
+
+### Composer
+
+- Changed `php` from `>=8.2` to `>=8.3`.
+- Changed `wp-pay/core` from `^4.34` to `^4.37`.
+
 ## [1.7.0] - 2026-12-10
 
 ### Added
